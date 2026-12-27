@@ -1,6 +1,6 @@
 package edu.marcoariza.shohan.ui.Dado;
 
-import java.util.Scanner;
+import edu.marcoariza.shohan.ui.Teclado;
 
 public class Dado {
     public static int lanzarDado() {
@@ -89,21 +89,14 @@ public class Dado {
     }
 
     public static String pedirApuesta() {
-        while (true) {
+        System.out.println("Elige: [1] CHO o [2] HAN");
+        int opcion = Teclado.leerNumero();
+        while (opcion != 1 && opcion != 2) {
+            System.out.println("Error: opción no válida.");
             System.out.println("Elige: [1] CHO o [2] HAN");
-            int opcion = new Scanner(System.in).nextInt();
-            String salida = "";
-            if (opcion==1 || opcion==2){
-                if (opcion == 1) {
-                    salida = "CHO";
-                } else if (opcion == 2) {
-                    salida = "HAN";
-                }
-            }else {
-                System.out.println("Error: opción no válida.");
-            }
-            return salida;
+            opcion = Teclado.leerNumero();
         }
+        return opcion == 1 ? "CHO" : "HAN";
     }
 
     public static void main(String[] args) {
