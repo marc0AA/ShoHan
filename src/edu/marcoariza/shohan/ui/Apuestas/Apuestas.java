@@ -1,57 +1,55 @@
 package edu.marcoariza.shohan.ui.Apuestas;
 
+import edu.marcoariza.shohan.ui.Dado.Dado;
+
 import java.util.Scanner;
 
 public class Apuestas {
+    // función que pregunta cuántas fichas se apuestan, hasta que la cantidad es correcta
     public static int pedirApuesta(int fichas) {
         int apuesta = 0;
         while (apuesta < 1 || apuesta > fichas) {
             System.out.println("Tienes " + fichas + " fichas. ¿Cuántas apuestas?");
             apuesta = new Scanner(System.in).nextInt();
+            if (apuesta < 1 || apuesta > fichas) {
+                System.out.println("Error: cantidad incorrecta");
+            }
         }
         return apuesta;
     }
-    public static int jugarTurno(int jugador, int fichas, int suma) {
-        System.out.println("\nJugador " + jugador);
-        int apuesta = pedirApuesta(fichas);
 
-        System.out.println("¿Par o impar?");
-        String eleccion = new Scanner(System.in).next();
-
-        String resultado;
-        if (suma % 2 == 0) {
-            resultado = "par";
-        } else {
-            resultado = "impar";
-        }
-
-        if (eleccion.equalsIgnoreCase(resultado)) {
-            fichas = fichas + apuesta;
-        } else {
-            fichas = fichas - apuesta;
-        }
-
-        return fichas;
-    }
-    public static void main(String[] args) {
+    // procedimiento que juega rondas hasta que un jugador se queda sin fichas
+    public static void jugarPartida() {
         int fichas_jugador1 = 10;
         int fichas_jugador2 = 10;
 
         while (fichas_jugador1 > 0 && fichas_jugador2 > 0) {
-            int suma = (int) (Math.random() * 6) + (int) (Math.random() * 6) + 2;
+            System.out.println("Jugador 1:");
+            String eleccion = Dado.pedirApuesta();
+            int apuesta1 = pedirApuesta(fichas_jugador1);
 
-            fichas_jugador1 = jugarTurno(1, fichas_jugador1, suma);
-            fichas_jugador2 = jugarTurno(2, fichas_jugador2, suma);
+            System.out.println("Jugador 2 (te quedas con la otra opción):");
+            int apuesta2 = pedirApuesta(fichas_jugador2);
 
-            System.out.println("Ha salido " + suma + ". J1: " + fichas_jugador1 + " fichas, J2: " + fichas_jugador2);
+            String resultado = Dado.lanzarDosDados();
+            System.out.println("Ha salido: " + resultado);
+
+            if (eleccion.equals(resultado)) {
+                System.out.println("Gana la ronda el Jugador 1");
+                fichas_jugador1 = fichas_jugador1 + apuesta2;
+                fichas_jugador2 = fichas_jugador2 - apuesta2;
+            } else {
+                System.out.println("Gana la ronda el Jugador 2");
+                fichas_jugador1 = fichas_jugador1 - apuesta1;
+                fichas_jugador2 = fichas_jugador2 + apuesta1;
+            }
+            System.out.println("J1: " + fichas_jugador1 + " fichas, J2: " + fichas_jugador2 + " fichas");
         }
 
         if (fichas_jugador1 > 0) {
             System.out.println("Gana el Jugador 1");
-        } else if (fichas_jugador2 > 0) {
-            System.out.println("Gana el Jugador 2");
         } else {
-            System.out.println("Empate");
+            System.out.println("Gana el Jugador 2");
         }
     }
 }

@@ -89,21 +89,22 @@ public class Dado {
     }
 
     public static String pedirApuesta() {
-        while (true) {
+        String salida = "";
+        boolean repetir = true;
+        while (repetir) {
             System.out.println("Elige: [1] CHO o [2] HAN");
             int opcion = new Scanner(System.in).nextInt();
-            String salida = "";
-            if (opcion==1 || opcion==2){
-                if (opcion == 1) {
-                    salida = "CHO";
-                } else if (opcion == 2) {
-                    salida = "HAN";
-                }
-            }else {
+            if (opcion == 1) {
+                salida = "CHO";
+                repetir = false;
+            } else if (opcion == 2) {
+                salida = "HAN";
+                repetir = false;
+            } else {
                 System.out.println("Error: opción no válida.");
             }
-            return salida;
         }
+        return salida;
     }
 
     public static void main(String[] args) {
